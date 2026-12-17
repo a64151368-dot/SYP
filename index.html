@@ -91,54 +91,20 @@ body{
   color:var(--text-mid);font-weight:500;
 }
 
-/* ── ШВИДКА НАВІГАЦІЯ: круглі об'ємні 3D-кнопки ── */
-.quick-nav{
-  display:flex;flex-wrap:wrap;justify-content:center;
-  gap:10px 16px;
-  margin:6px 0 10px;
+/* ── ПІДКАЗКА ПРО КУЛЬКИ ── */
+.bubble-hint{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  max-width:500px;margin:0 auto 14px;
+  font-size:1rem;line-height:1.45;font-weight:600;text-align:left;
+  color:var(--brown);
 }
-.nav-btn{
-  display:flex;flex-direction:column;align-items:center;gap:9px;
-  width:122px;
-  text-decoration:none;color:var(--brown-deep);
-  -webkit-tap-highlight-color:transparent;
-  outline:none;
+.hint-ball{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  background:
+    radial-gradient(circle at 29% 26%, rgba(255,255,255,.95) 0 8%, rgba(255,255,255,0) 22%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.1) 48%, rgba(150,215,255,.40) 72%, rgba(255,160,225,.50) 88%, rgba(255,242,170,.60) 100%);
+  border:1px solid rgba(160,106,62,.35);
 }
-.orb{
-  position:relative;
-  width:86px;height:86px;border-radius:50%;
-  display:grid;place-items:center;
-  color:#FBF1DC;
-  background:radial-gradient(circle at 32% 24%, #E6B887 0%, #BC7C44 30%, #7A4E2D 64%, #4A2C16 100%);
-  box-shadow:
-    0 12px 18px rgba(52,32,14,.32),
-    0 4px 0 #3E2410,
-    inset 0 -9px 14px rgba(30,15,5,.45),
-    inset 0 7px 11px rgba(255,236,208,.55);
-  transition:transform .18s ease, box-shadow .18s ease;
-}
-.orb::before{
-  content:'';position:absolute;top:7px;left:17px;
-  width:36px;height:17px;border-radius:50%;
-  background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0));
-  transform:rotate(-16deg);
-}
-.orb svg{width:34px;height:34px;position:relative;filter:drop-shadow(0 2px 2px rgba(30,15,5,.45));}
-.nav-label{
-  font-weight:700;font-size:.98rem;line-height:1.22;
-  text-align:center;letter-spacing:.2px;
-  transition:color .15s;
-}
-.nav-btn:hover .orb{
-  transform:translateY(-5px);
-  box-shadow:0 18px 22px rgba(52,32,14,.30),0 4px 0 #3E2410,inset 0 -9px 14px rgba(30,15,5,.45),inset 0 7px 11px rgba(255,236,208,.6);
-}
-.nav-btn:hover .nav-label{color:var(--brown-light);}
-.nav-btn:active .orb{
-  transform:translateY(3px);
-  box-shadow:0 5px 8px rgba(52,32,14,.30),0 1px 0 #3E2410,inset 0 -6px 10px rgba(30,15,5,.5),inset 0 5px 9px rgba(255,236,208,.45);
-}
-.nav-btn:focus-visible .orb{outline:3px solid var(--green-dark);outline-offset:4px;}
 
 /* ── DIVIDER ── */
 .divider{display:flex;align-items:center;gap:12px;margin:6px 0 4px;}
@@ -169,6 +135,30 @@ body{
   color:var(--brown-deep);
   margin:12px 0 2px 8px;
 }
+
+/* ── ФІЛЬТР: клас і предмет ── */
+.filters{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;
+  margin:12px 8px 6px;
+}
+.filter-field{display:flex;flex-direction:column;gap:4px;flex:1 1 170px;max-width:240px;}
+.filter-label{font-weight:700;font-size:.95rem;color:var(--brown-deep);}
+.filter-select{
+  width:100%;min-height:46px;padding:8px 40px 8px 14px;
+  font:600 1rem 'Raleway',sans-serif;color:var(--brown-deep);
+  border:1.5px solid var(--brown-light);border-radius:12px;
+  background:#FBFDF8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A4E2D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px;
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+}
+.filter-select:hover{border-color:var(--brown-deep);}
+.filter-select:focus-visible,.filter-reset:focus-visible{outline:3px solid var(--green-dark);outline-offset:2px;}
+.filter-reset{
+  min-height:46px;padding:8px 14px;
+  font:700 .95rem 'Raleway',sans-serif;color:var(--brown);
+  background:transparent;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+}
+.filter-count{flex-basis:100%;font-size:.95rem;font-weight:600;color:var(--text-mid);}
+.links-list [hidden],.filters [hidden]{display:none;}
 
 /* ── СУЦІЛЬНИЙ СПИСОК без фону карток ── */
 .links-list{
@@ -310,16 +300,11 @@ footer{
   .header-desc{font-size:1.08rem;}
   .section-title{font-size:2.15rem;}
   .section-desc{font-size:1.05rem;}
-  .nav-btn{width:104px;}
-  .orb{width:74px;height:74px;}
-  .orb svg{width:30px;height:30px;}
-  .orb::before{top:6px;left:14px;width:30px;height:14px;}
-  .nav-label{font-size:.9rem;}
   .to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:54px;height:54px;}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
-  .orb,.to-top,.link-card{transition:none;}
+  .to-top,.link-card{transition:none;}
   .to-top,.to-top::before,.to-top svg{animation:none !important;}
 }
 </style>
@@ -371,24 +356,10 @@ footer{
       Добірка інструментів для вчителя: від криголамів на початку заняття до рефлексії та маршрутних листів для роботи з класом.
     </p>
 
-    <nav class="quick-nav" aria-label="Швидка навігація">
-      <a class="nav-btn" href="#icebreakers" data-target="icebreakers">
-        <span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/></svg></span>
-        <span class="nav-label">Криголами</span>
-      </a>
-      <a class="nav-btn" href="#presentations" data-target="presentations">
-        <span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M12 16v4M8 20h8M7 12l3-3 3 2 4-4"/></svg></span>
-        <span class="nav-label">Презентації</span>
-      </a>
-      <a class="nav-btn" href="#reflection" data-target="reflection">
-        <span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c1 1.5 2.1 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.5h.01M15 9.5h.01"/></svg></span>
-        <span class="nav-label">Рефлексія</span>
-      </a>
-      <a class="nav-btn" href="#routes" data-target="routes">
-        <span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8.5"/><path d="M19 3.5l-2.5 2.5L19 8.5"/></svg></span>
-        <span class="nav-label">Маршрутний лист</span>
-      </a>
-    </nav>
+    <p class="bubble-hint">
+      <span class="hint-ball" aria-hidden="true"></span>
+      <span>Натисніть на кульку, що піднімається екраном, і перейдете до розділу, назву якого на ній написано.</span>
+    </p>
 
     <div class="divider"><div class="divider-dot"></div></div>
   </header>
@@ -470,11 +441,54 @@ footer{
     </div>
   </section>
 
-  <section class="section" id="presentations">
+  <section class="section" id="presentations" data-filter>
     <h2 class="section-title">Презентації</h2>
     <p class="section-desc">Наочний матеріал до уроків: його використовують для пояснення нової теми, повторення вивченого та вхідної діагностики знань.</p>
     <div class="links-list">
+    <h3 class="group-title">5 клас</h3>
+    <a class="link-card" href="https://www.canva.com/design/DAHcVOK0wIs/nBY-8Nbi8E7qVsXhg87QNg/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Геометричні фігури на площині</span>
+        <span class="link-tag">Математика · 5 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHc5qgAXyY/5xnQmdvsywyCsnomO9qDlA/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Дії з натуральними числами</span>
+        <span class="link-tag">Математика · 5 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHdLhMGNuc/p3QLhmhoYvwWtABXbQtyrg/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Округлення натуральних чисел</span>
+        <span class="link-tag">Математика · 5 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHd5Ef6uWs/JV6sbORfkAwYITe-1J68mg/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Прямокутник. Квадрат. Рівність фігур</span>
+        <span class="link-tag">Математика · 5 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAG31P63jko/CPZgkEOJBGjS4yCzaVijjg/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Розв'язування задач за допомогою рівнянь</span>
+        <span class="link-tag">Математика · 5 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
     <h3 class="group-title">6 клас</h3>
+    <a class="link-card" href="https://www.canva.com/design/DAHc_DWLz8g/zasgB8cShqpGCrdAtBr7pQ/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Вирази і рівняння. Метро, якого не існує</span>
+        <span class="link-tag">Математика · 6 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
     <a class="link-card" href="https://www.canva.com/design/DAG4e6pDSOQ/FqdrXtQMqTw2Eh68CTI05A/view" target="_blank" rel="noopener">
       <div class="link-body">
         <span class="link-name">Відношення і пропорції</span>
@@ -652,6 +666,48 @@ footer{
       </div>
       <span class="link-arrow">→</span>
     </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHcAy8QK9g/VqtoOr4quQILPPEtw0-prA/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Закон Архімеда</span>
+        <span class="link-tag">Фізика · 8 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHdFHDXZuE/RsEq1a3iqzdrY8qYlhgQBg/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">ККД. Будуємо дім мрії</span>
+        <span class="link-tag">Фізика · 8 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHdUsuQQD8/p0N6InZzyCUswPPwtf7GeA/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Морський бій</span>
+        <span class="link-tag">Фізика · 8 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHcbC04dsY/ZCTUzfBlIEAI1vUOj6HHkg/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Швидкість механічного руху</span>
+        <span class="link-tag">Фізика · 8 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHcrj_EfdA/VfXfPAlD4cqVe0CU53k8ig/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Питома теплоємність речовини</span>
+        <span class="link-tag">Фізика · 8 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
+    <a class="link-card" href="https://www.canva.com/design/DAHb1j4FUys/3nAI7kGVGbsnP2R_flkRqw/view" target="_blank" rel="noopener">
+      <div class="link-body">
+        <span class="link-name">Теплові явища. Теплопровідність</span>
+        <span class="link-tag">Фізика · 8 клас</span>
+      </div>
+      <span class="link-arrow">→</span>
+    </a>
     </div>
   </section>
 
@@ -767,7 +823,7 @@ footer{
     </div>
   </section>
 
-  <section class="section" id="routes">
+  <section class="section" id="routes" data-filter>
     <h2 class="section-title">Маршрутний лист</h2>
     <p class="section-desc">Індивідуальний «маршрут» учня за темою: послідовні кроки, завдання та самоперевірка допомагають надолужити пропущене у власному темпі.</p>
     <div class="links-list">
@@ -1008,20 +1064,66 @@ footer{
   <footer>© Алла Сієнко · Вищетарасівський ліцей · Методичний хаб</footer>
 </div>
 
-<button class="to-top" id="toTop" type="button" aria-label="Повернутися до меню навігації" title="Догори">
+<button class="to-top" id="toTop" type="button" aria-label="Повернутися догори сторінки" title="Догори">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </button>
 
 <script>
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.nav-btn').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var el=document.getElementById(a.getAttribute('data-target'));
-      if(!el)return;
-      e.preventDefault();
-      el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+
+  /* ── фільтр за класом і предметом ──
+     Значення беруться з підпису картки: «Предмет · N клас».
+     Нова картка з таким підписом потрапляє у фільтр автоматично. */
+  document.querySelectorAll('[data-filter]').forEach(function(sec){
+    var list=sec.querySelector('.links-list'),items=[],groups=[],cur=null;
+    Array.prototype.forEach.call(list.children,function(el){
+      if(el.classList.contains('group-title')){cur={el:el,items:[]};groups.push(cur);return;}
+      var t=el.querySelector('.link-tag').textContent.split('·');
+      var it={el:el,subject:t[0].trim(),grade:(t[1]||'').trim()};
+      items.push(it);if(cur)cur.items.push(it);
     });
+    var bar=document.createElement('div');bar.className='filters';
+    function field(key,label,all){
+      var wrap=document.createElement('label');wrap.className='filter-field';
+      var cap=document.createElement('span');cap.className='filter-label';cap.textContent=label;
+      var sel=document.createElement('select');sel.className='filter-select';sel.autocomplete='off';
+      sel.add(new Option(all,''));
+      items.map(function(i){return i[key];})
+        .filter(function(v,n,arr){return v&&arr.indexOf(v)===n;})
+        .sort(function(a,b){return a.localeCompare(b,'uk',{numeric:true});})
+        .forEach(function(v){sel.add(new Option(v,v));});
+      wrap.appendChild(cap);wrap.appendChild(sel);bar.appendChild(wrap);
+      sel.addEventListener('change',apply);
+      return sel;
+    }
+    var grade=field('grade','Клас','Усі класи');
+    var subject=field('subject','Предмет','Усі предмети');
+    var reset=document.createElement('button');
+    reset.type='button';reset.className='filter-reset';reset.textContent='Скинути';
+    reset.addEventListener('click',function(){grade.value='';subject.value='';apply();grade.focus();});
+    var count=document.createElement('div');
+    count.className='filter-count';count.setAttribute('role','status');
+    bar.appendChild(reset);bar.appendChild(count);
+    list.parentNode.insertBefore(bar,list);
+    /* варіанти, для яких немає матеріалів, стають неактивними */
+    function limit(sel,key,otherKey,other){
+      Array.prototype.forEach.call(sel.options,function(o){
+        o.disabled=!!o.value&&!items.some(function(i){return i[key]===o.value&&(!other||i[otherKey]===other);});
+      });
+    }
+    function apply(){
+      var g=grade.value,s=subject.value,n=0;
+      items.forEach(function(i){
+        var ok=(!g||i.grade===g)&&(!s||i.subject===s);
+        i.el.hidden=!ok;if(ok)n++;
+      });
+      groups.forEach(function(gr){gr.el.hidden=gr.items.every(function(i){return i.el.hidden;});});
+      limit(grade,'grade','subject',s);limit(subject,'subject','grade',g);
+      reset.hidden=!g&&!s;
+      count.textContent='Показано: '+n+' з '+items.length;
+    }
+    apply();
   });
 
   /* ── бульбашки ── */
